@@ -1,0 +1,20 @@
+ИСПРАВЛЕНИЕ СБОРКИ GhostCandyEggs 3.1.0
+
+В текущем репозитории Java-файл, plugin.yml, config.yml и pet YAML лежат в корне.
+Предыдущий build.gradle не настраивал Gradle на чтение этих файлов, а workflow
+искал строго build/libs/GhostCandyEggs-3.0.0.jar.
+
+Заменить в репозитории два файла, сохраняя пути:
+1) build.gradle
+2) .github/workflows/main.yml
+
+Не загружать их во вложенную папку.
+После Commit changes открыть Actions и дождаться новой сборки.
+Workflow теперь проверяет наличие в JAR:
+- plugin.yml
+- config.yml
+- net/ghostcandy/eggs/GhostCandyEggs.class
+- ecopets-pets/*.yml (8 файлов)
+
+Артефакт: GhostCandyEggs-3.1.0
+Это исходники сборки, не готовый JAR.

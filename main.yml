@@ -1,10 +1,8 @@
-name: Build GhostCandyEggs 3.1.0
+name: Build GhostCandyEggs
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout sources
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Java 21
@@ -22,6 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -31,21 +30,29 @@ jobs:
       - name: Build plugin
         run: gradle --no-daemon clean build
 
-      - name: Verify plugin JAR contents
+      - name: Verify JAR contents
         shell: bash
         run: |
           set -euo pipefail
-          JAR="build/libs/GhostCandyEggs-3.1.0.jar"
-          test -f "$JAR"
-          echo "JAR size: $(stat -c%s "$JAR") bytes"
+          JAR="$(find build/libs -maxdepth 1 -type f -name 'GhostCandyEggs-*.jar' -print -quit)"
+          if [[ -z "$JAR" ]]; then
+            echo "ERROR: Gradle did not create GhostCandyEggs JAR in build/libs."
+            echo "Contents of build/libs:"
+            ls -lah build/libs || true
+            exit 1
+          fi
+          echo "Checking: $JAR"
           jar tf "$JAR" | grep -Fx 'plugin.yml'
           jar tf "$JAR" | grep -Fx 'config.yml'
           jar tf "$JAR" | grep -Fx 'net/ghostcandy/eggs/GhostCandyEggs.class'
-          jar tf "$JAR" | grep -Fx 'ecopets-pets/ghost_wisp.yml'
+          for pet in tiger skeleton blaze sea_serpent ravager vampire mancubus ghost_wisp; do
+            jar tf "$JAR" | grep -Fx "ecopets-pets/${pet}.yml"
+          done
+          echo "JAR verification passed."
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: GhostCandyEggs-3.1.0
-          path: build/libs/GhostCandyEggs-3.1.0.jar
+          path: build/libs/GhostCandyEggs-*.jar
           if-no-files-found: error
