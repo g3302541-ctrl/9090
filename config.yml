@@ -1,4 +1,4 @@
-config-version: 3
+config-version: 4
 
 settings:
   animation-frames: 11
@@ -44,16 +44,16 @@ messages:
   opening-cancelled: '&eОткрытие отменено. Яйцо и виртуальный заряд сохранены.'
 
 ui:
-  main-title: '&8GHOSTCANDY &7| &eEGG'
+  main-title: '&8GhostCandy &7| &dЯЙЦА ПИТОМЦЕВ'
   hatch-title: '&8GHOSTCANDY &7| &dEGG OPENING'
   choice-title: '&8GHOSTCANDY &7| &ePET CHOICE'
   claim-title: '&8GHOSTCANDY &7| &aYOUR PET'
   slots:
-    common: 20
-    rare: 22
-    mythic: 24
-    legendary: 26
-    virtual-key: 40
+    common: 10
+    rare: 12
+    mythic: 14
+    legendary: 16
+    virtual-key: 37
     guide: 53
     hatch-frame: 13
     choice-left: 11
@@ -82,7 +82,7 @@ items:
     - '&7Нажми «Забрать питомца».'
   key-ready-name: '&6Золотая кирка &8(виртуально)'
   key-empty-name: '&cВиртуальных зарядов нет'
-  virtual-key-model: 'ghostcandy:shop_egg_pickaxe'
+  virtual-key-model: 'ghostcandy:eggmenu_pickaxe'
   claim-name: '&a&lЗАБРАТЬ ПИТОМЦА'
   back-name: '&eНазад к питомцам'
   hatch-name: '&dЯйцо трескается...'
@@ -92,19 +92,19 @@ eggs:
   common:
     display: '&fОбычное яйцо'
     inventory-model: 'ghostcandy:pet_egg_common'
-    menu-model: 'ghostcandy:shop_egg_common'
+    menu-model: 'ghostcandy:eggmenu_egg_common'
   rare:
     display: '&bРедкое яйцо'
     inventory-model: 'ghostcandy:pet_egg_rare'
-    menu-model: 'ghostcandy:shop_egg_rare'
+    menu-model: 'ghostcandy:eggmenu_egg_rare'
   mythic:
     display: '&dМифическое яйцо'
     inventory-model: 'ghostcandy:pet_egg_mythic'
-    menu-model: 'ghostcandy:shop_egg_mythic'
+    menu-model: 'ghostcandy:eggmenu_egg_mythic'
   legendary:
     display: '&6Легендарное яйцо'
     inventory-model: 'ghostcandy:pet_egg_legendary'
-    menu-model: 'ghostcandy:shop_egg_legendary'
+    menu-model: 'ghostcandy:eggmenu_egg_legendary'
 
 pets:
   tiger:

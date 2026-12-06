@@ -50,7 +50,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * GhostCandyEggs 3.0.0 — Paper 1.21.4 / Java 21.
+ * GhostCandyEggs 3.1.0 — Paper 1.21.4 / Java 21.
  * Eggs are physical inventory items. The golden pickaxe is only a virtual charge counter.
  * The hatch animation is played inside a GUI. After it finishes, the player chooses one
  * of the two pets belonging to that egg, then confirms with the claim button.
@@ -61,8 +61,8 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener, Comman
     private static final int HATCH_SIZE = 27;
     private static final int CHOICE_SIZE = 27;
     private static final int CLAIM_SIZE = 27;
-    private static final int[] EGG_SLOTS = {20, 22, 24, 26};
-    private static final int KEY_SLOT = 40;
+    private static final int[] EGG_SLOTS = {10, 12, 14, 16};
+    private static final int KEY_SLOT = 37;
     private static final int GUIDE_SLOT = 53;
     private static final int HATCH_SLOT = 13;
     private static final int CHOICE_LEFT_SLOT = 11;
@@ -99,7 +99,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener, Comman
         getCommand("egg").setTabCompleter(this);
 
         installMissingEcoPetsConfigs();
-        getLogger().info("GhostCandyEggs 3.0.0 enabled. Physical eggs + virtual keys + GUI hatch animation.");
+        getLogger().info("GhostCandyEggs 3.1.0 enabled. Spacious 9x6 GUI, dedicated large egg/key models, physical eggs + virtual keys.");
     }
 
     @Override
@@ -117,7 +117,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener, Comman
      * player data, reward lists, messages and other user customisations.
      */
     private void migrateConfigToCurrentLayout() {
-        final int currentConfigVersion = 3;
+        final int currentConfigVersion = 4;
         int storedVersion = getConfig().getInt("config-version", 0);
         if (storedVersion >= currentConfigVersion) return;
 
@@ -156,7 +156,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener, Comman
         }
         getConfig().set("config-version", currentConfigVersion);
         saveConfig();
-        getLogger().info("Старая раскладка меню мигрирована: /egg использует крупные shop-модели, кирка — слот 40, книга — слот 53.");
+        getLogger().info("Старая раскладка меню мигрирована: /egg использует отдельные крупные eggmenu-модели; яйца стоят 10/12/14/16, кирка — слот 37, книга — слот 53.");
     }
 
     // ---------------------------------------------------------------------
@@ -390,7 +390,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener, Comman
     private ItemStack createMainEggDisplay(Player player, String tier) {
         ItemStack item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
-        String model = getConfig().getString("eggs." + tier + ".menu-model", "ghostcandy:shop_egg_" + tier);
+        String model = getConfig().getString("eggs." + tier + ".menu-model", "ghostcandy:eggmenu_egg_" + tier);
         applyItemModel(meta, model);
         meta.setDisplayName(color(tierDisplay(tier)));
         int amount = countEggs(player, tier);
@@ -408,7 +408,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener, Comman
         int charges = getVirtualKeys(player.getUniqueId());
         ItemStack item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
-        applyItemModel(meta, getConfig().getString("items.virtual-key-model", "ghostcandy:shop_egg_pickaxe"));
+        applyItemModel(meta, getConfig().getString("items.virtual-key-model", "ghostcandy:eggmenu_pickaxe"));
         meta.setDisplayName(color(charges > 0
                 ? "&6Золотая кирка &8(виртуально)"
                 : "&cВиртуальная кирка не куплена"));

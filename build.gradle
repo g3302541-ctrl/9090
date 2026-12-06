@@ -1,10 +1,9 @@
-
 plugins {
     id 'java'
 }
 
 group = 'net.ghostcandy'
-version = '3.0.0'
+version = '3.1.0'
 
 java {
     toolchain {
@@ -24,7 +23,8 @@ dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
 }
 
-// Используем расположение файлов, которое уже есть в GitHub.
+// This project deliberately matches the flat GitHub repository layout:
+// GhostCandyEggs.java, plugin.yml and config.yml are in the repository root.
 sourceSets {
     main {
         java {
@@ -37,22 +37,11 @@ sourceSets {
     }
 }
 
-// Кладём plugin.yml и config.yml в корень JAR,
-// конфиги питомцев — в ecopets-pets/.
 tasks.named('processResources') {
     from('plugin.yml')
     from('config.yml')
-
-    [
-        'tiger.yml',
-        'skeleton.yml',
-        'blaze.yml',
-        'sea_serpent.yml',
-        'ravager.yml',
-        'vampire.yml',
-        'mancubus.yml',
-        'ghost_wisp.yml'
-    ].each { petFile ->
+    ['tiger.yml', 'skeleton.yml', 'blaze.yml', 'sea_serpent.yml',
+     'ravager.yml', 'vampire.yml', 'mancubus.yml', 'ghost_wisp.yml'].each { petFile ->
         from(petFile) {
             into 'ecopets-pets'
         }
