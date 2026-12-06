@@ -1,3 +1,4 @@
+
 plugins {
     id 'java'
 }
@@ -21,6 +22,41 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
+}
+
+// Используем расположение файлов, которое уже есть в GitHub.
+sourceSets {
+    main {
+        java {
+            srcDirs = ['.']
+            include 'GhostCandyEggs.java'
+        }
+        resources {
+            srcDirs = []
+        }
+    }
+}
+
+// Кладём plugin.yml и config.yml в корень JAR,
+// конфиги питомцев — в ecopets-pets/.
+tasks.named('processResources') {
+    from('plugin.yml')
+    from('config.yml')
+
+    [
+        'tiger.yml',
+        'skeleton.yml',
+        'blaze.yml',
+        'sea_serpent.yml',
+        'ravager.yml',
+        'vampire.yml',
+        'mancubus.yml',
+        'ghost_wisp.yml'
+    ].each { petFile ->
+        from(petFile) {
+            into 'ecopets-pets'
+        }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
