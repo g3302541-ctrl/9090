@@ -1,0 +1,19 @@
+name: GhostCandyEggs
+version: 3.0.0
+main: net.ghostcandy.eggs.GhostCandyEggs
+api-version: '1.21'
+author: GhostCandy
+softdepend: [EcoPets]
+description: GhostCandy pet eggs, virtual one-use keys, in-menu hatch animation and EcoPets rewards.
+commands:
+  egg:
+    description: Открыть меню яиц GhostCandy.
+    usage: /egg [give|take|status|version|reload|cancel]
+    aliases: [eggs]
+permissions:
+  ghostcandyeggs.use:
+    description: Позволяет открывать меню яиц.
+    default: true
+  ghostcandyeggs.admin:
+    description: Выдаёт яйца и виртуальные заряды кирки.
+    default: op

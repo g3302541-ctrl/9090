@@ -1,0 +1,18 @@
+GhostCandyEggs 3.0.0 — краткая установка
+
+1. Собери исходники через GitHub Actions. Установи только один GhostCandyEggs-3.0.0.jar.
+2. Установи полный ресурспак GhostCandyEggs-3.0.0-ResourcePack-FULL.zip.
+3. Требуются Paper 1.21.4, Java 21 и EcoPets.
+4. Плагин автоматически добавляет недостающие YAML питомцев, но не перезаписывает существующие конфиги. После добавления он запускает /ecopets reload.
+5. Проверь в консоли сообщение EcoPets reload ... commandAccepted=true, затем используй /egg status.
+
+Команды:
+/egg
+/egg version
+/egg status
+/egg cancel
+/egg give <игрок> common|rare|mythic|legendary <количество>
+/egg give <игрок> pickaxe <количество>   — виртуальные заряды, не предмет
+/egg take <игрок> pickaxe <количество>
+
+Полное описание — README.md.

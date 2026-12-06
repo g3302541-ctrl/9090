@@ -1,0 +1,139 @@
+config-version: 3
+
+settings:
+  animation-frames: 11
+  animation-interval-ticks: 3
+  auto-install-ecopets-configs: true
+  reload-ecopets-after-install: true
+
+messages:
+  prefix: '&dGhostCandy &8» &r'
+  no-permission: '&cУ вас нет прав на это действие.'
+  player-only: '&cЭта команда доступна только игроку.'
+  usage: '&7Команды: &f/egg&7, &f/egg status&7, &f/egg version&7, &f/egg cancel&7, &f/egg give <игрок> <тип> [кол-во]'
+  player-not-found: '&cИгрок должен быть в сети.'
+  invalid-type: '&cТип должен быть common, rare, mythic, legendary или pickaxe.'
+  invalid-amount: '&cКоличество должно быть от 1 до 64.'
+  version: '&7Версия плагина: &d%version%&7.'
+  reloaded: '&aНастройки перезагружены.'
+  given-eggs: '&aВыдано игроку &f%player%&a: &f%amount% &7яиц типа &f%type%&a.'
+  given-keys: '&aИгроку &f%player% &aдобавлено &f%amount% &aвиртуальных зарядов. Всего: &f%total%&a.'
+  keys-added: '&aВиртуальных зарядов кирки: &f%amount%&a.'
+  keys-taken: '&eСнято виртуальных зарядов: &f%amount%&e. Осталось: &f%total%&e.'
+  no-eggs: '&cУ тебя нет такого яйца в инвентаре.'
+  need-key: '&cНет виртуального заряда золотой кирки. Купи кирку в магазине.'
+  already-pending: '&eУ тебя уже есть незавершённое открытие. Продолжи его в меню /egg.'
+  ecopets-disabled: '&cEcoPets не найден или выключен. Открытие пока недоступно.'
+  pet-config-missing: '&cНе найден конфиг питомца &f%pet%&c в plugins/EcoPets/pets/.'
+  pets-not-ready: '&cEcoPets ещё не загрузил питомцев. Проверь plugins/EcoPets/pets/ и выполни /ecopets reload.'
+  both-pets-claimed: '&eОба питомца из этого яйца уже получены. Яйцо и виртуальный заряд сохранены.'
+  egg-open-start: '&dЯйцо начинает трескаться...'
+  choose-pet: '&eВыбери одного из двух питомцев после анимации.'
+  select-pet-first: '&cСначала выбери питомца.'
+  claim-failed: '&cEcoPets не подтвердил выдачу. Яйцо и виртуальный заряд не списаны.'
+  reward: '&aПитомец &f%pet% &aполучен! Открой &f/pets&a.'
+  no-pending: '&cНет незавершённого открытия.'
+  pending-on-join: '&dУ тебя есть незавершённое яйцо. Напиши &f/egg&d, чтобы продолжить.'
+  key-status: '&eВиртуальные заряды золотой кирки: &f%amount%&e. Каждый заряд открывает одно яйцо.'
+  status-eggs: '&7Яйца: обычное &f%common%&7, редкое &f%rare%&7, мифическое &f%mythic%&7, легендарное &f%legendary%&7. Виртуальная кирка: &d%keys%&7.'
+  status-ecopets: '&7EcoPets включён: &f%enabled%&7; готов к выдаче: &f%ready%&7. Отсутствующие конфиги: &f%missing%&7.'
+  inventory-full: '&eИнвентарь заполнен: часть яиц выброшена рядом с тобой.'
+  migrated-key: '&aСтарая физическая кирка перенесена в виртуальные заряды: &f%amount%&a.'
+  choose-one: '&eПосле анимации выбери одного из доступных питомцев.'
+  guide-chat: '&7Купи яйцо и виртуальный заряд кирки в &f/shop&7. Затем выбери яйцо в &f/egg&7. После анимации выбери одного питомца и нажми &aЗабрать&7. Один заряд кирки открывает одно яйцо.'
+  opening-cancelled: '&eОткрытие отменено. Яйцо и виртуальный заряд сохранены.'
+
+ui:
+  main-title: '&8GHOSTCANDY &7| &eEGG'
+  hatch-title: '&8GHOSTCANDY &7| &dEGG OPENING'
+  choice-title: '&8GHOSTCANDY &7| &ePET CHOICE'
+  claim-title: '&8GHOSTCANDY &7| &aYOUR PET'
+  slots:
+    common: 20
+    rare: 22
+    mythic: 24
+    legendary: 26
+    virtual-key: 40
+    guide: 53
+    hatch-frame: 13
+    choice-left: 11
+    choice-right: 15
+    claim-pet: 13
+    claim-button: 22
+    back-button: 18
+  animation:
+    size: 27
+    frames: 11
+    model-prefix: 'ghostcandy:eggmenu_hatch_'
+    frame-interval-ticks: 3
+  choice:
+    size: 27
+  claim:
+    size: 27
+
+items:
+  guide-name: '&dEGG GUIDE &8| &fКак открыть яйца?'
+  guide-lore:
+    - '&7Яйца остаются в инвентаре.'
+    - '&7Кирка виртуальная, не предмет.'
+    - '&7Один заряд открывает одно яйцо.'
+    - '&7Анимация проходит внутри меню.'
+    - '&7После неё выбери одного из двух питомцев.'
+    - '&7Нажми «Забрать питомца».'
+  key-ready-name: '&6Золотая кирка &8(виртуально)'
+  key-empty-name: '&cВиртуальных зарядов нет'
+  virtual-key-model: 'ghostcandy:shop_egg_pickaxe'
+  claim-name: '&a&lЗАБРАТЬ ПИТОМЦА'
+  back-name: '&eНазад к питомцам'
+  hatch-name: '&dЯйцо трескается...'
+  choose-name: '&eВыбери питомца'
+
+eggs:
+  common:
+    display: '&fОбычное яйцо'
+    inventory-model: 'ghostcandy:pet_egg_common'
+    menu-model: 'ghostcandy:shop_egg_common'
+  rare:
+    display: '&bРедкое яйцо'
+    inventory-model: 'ghostcandy:pet_egg_rare'
+    menu-model: 'ghostcandy:shop_egg_rare'
+  mythic:
+    display: '&dМифическое яйцо'
+    inventory-model: 'ghostcandy:pet_egg_mythic'
+    menu-model: 'ghostcandy:shop_egg_mythic'
+  legendary:
+    display: '&6Легендарное яйцо'
+    inventory-model: 'ghostcandy:pet_egg_legendary'
+    menu-model: 'ghostcandy:shop_egg_legendary'
+
+pets:
+  tiger:
+    display: '&fСнежный тигр'
+    model: 'ghostcandy:eggmenu_pet_tiger'
+  skeleton:
+    display: '&fКостяной лучник'
+    model: 'ghostcandy:eggmenu_pet_skeleton'
+  blaze:
+    display: '&6Пламенный дух'
+    model: 'ghostcandy:eggmenu_pet_blaze'
+  sea_serpent:
+    display: '&3Морской змей'
+    model: 'ghostcandy:eggmenu_pet_sea_serpent'
+  ravager:
+    display: '&bКаменный громила'
+    model: 'ghostcandy:eggmenu_pet_ravager'
+  vampire:
+    display: '&cАлый вампир'
+    model: 'ghostcandy:eggmenu_pet_vampire'
+  mancubus:
+    display: '&6Пепельный страж'
+    model: 'ghostcandy:eggmenu_pet_mancubus'
+  ghost_wisp:
+    display: '&dСахарный дух'
+    model: 'ghostcandy:eggmenu_pet_ghost_wisp'
+
+rewards:
+  common: [tiger, skeleton]
+  rare: [blaze, sea_serpent]
+  mythic: [ravager, vampire]
+  legendary: [mancubus, ghost_wisp]
