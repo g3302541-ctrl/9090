@@ -23,8 +23,9 @@ dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
 }
 
-// This project deliberately matches the flat GitHub repository layout:
-// GhostCandyEggs.java, plugin.yml and config.yml are in the repository root.
+// The current GitHub repository stores GhostCandyEggs.java,
+// plugin.yml, config.yml and pet YAML files in the repository root.
+// Tell Gradle explicitly where those files live.
 sourceSets {
     main {
         java {
@@ -40,8 +41,17 @@ sourceSets {
 tasks.named('processResources') {
     from('plugin.yml')
     from('config.yml')
-    ['tiger.yml', 'skeleton.yml', 'blaze.yml', 'sea_serpent.yml',
-     'ravager.yml', 'vampire.yml', 'mancubus.yml', 'ghost_wisp.yml'].each { petFile ->
+
+    [
+        'tiger.yml',
+        'skeleton.yml',
+        'blaze.yml',
+        'sea_serpent.yml',
+        'ravager.yml',
+        'vampire.yml',
+        'mancubus.yml',
+        'ghost_wisp.yml'
+    ].each { petFile ->
         from(petFile) {
             into 'ecopets-pets'
         }
@@ -53,6 +63,8 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
-jar {
+tasks.named('jar') {
     archiveBaseName = 'GhostCandyEggs'
+    archiveVersion = '3.1.0'
+    archiveFileName = 'GhostCandyEggs-3.1.0.jar'
 }

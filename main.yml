@@ -1,8 +1,10 @@
-name: Build GhostCandyEggs
+name: Build GhostCandyEggs 3.1.0
 
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout sources
         uses: actions/checkout@v4
 
       - name: Set up Java 21
@@ -29,12 +31,17 @@ jobs:
       - name: Build plugin
         run: gradle --no-daemon clean build
 
-      - name: Verify plugin metadata
+      - name: Verify plugin JAR contents
+        shell: bash
         run: |
-          test -f build/libs/GhostCandyEggs-3.1.0.jar
-          jar tf build/libs/GhostCandyEggs-3.1.0.jar | grep -Fx 'plugin.yml'
-          jar tf build/libs/GhostCandyEggs-3.1.0.jar | grep -Fx 'config.yml'
-          jar tf build/libs/GhostCandyEggs-3.1.0.jar | grep -F 'net/ghostcandy/eggs/GhostCandyEggs.class'
+          set -euo pipefail
+          JAR="build/libs/GhostCandyEggs-3.1.0.jar"
+          test -f "$JAR"
+          echo "JAR size: $(stat -c%s "$JAR") bytes"
+          jar tf "$JAR" | grep -Fx 'plugin.yml'
+          jar tf "$JAR" | grep -Fx 'config.yml'
+          jar tf "$JAR" | grep -Fx 'net/ghostcandy/eggs/GhostCandyEggs.class'
+          jar tf "$JAR" | grep -Fx 'ecopets-pets/ghost_wisp.yml'
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
